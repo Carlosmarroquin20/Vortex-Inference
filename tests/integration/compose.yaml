@@ -9,7 +9,7 @@ name: vortex-integration
 
 services:
   rabbitmq:
-    image: rabbitmq:4.4.0-management-alpine@sha256:d5c8b200a061242868833c8bbdd0703534a4a06ffe654a853e33acd46c7ce258
+    image: rabbitmq:4.4.0-management-alpine@sha256:5a0b568efe25b2f0f3bf22a63151aa78a74daea6bf821432010f776bc3050978
     environment:
       RABBITMQ_DEFAULT_USER: vortex
       RABBITMQ_DEFAULT_PASS: integration-only
@@ -24,7 +24,7 @@ services:
       retries: 24
 
   redis:
-    image: redis:8.10.2-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0
+    image: redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
     # No persistence: every run starts empty.
     command: ["redis-server", "--requirepass", "integration-only", "--save", "", "--appendonly", "no"]
     ports:
