@@ -11,7 +11,7 @@
 # once already; with a digest, a base change only happens through a reviewed
 # commit (Dependabot proposes digest bumps, see .github/dependabot.yml).
 # Keep the two FROM lines identical so builder and runtime share a libc.
-FROM python:3.11-slim-trixie@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 AS builder
+FROM python:3.11-slim-trixie@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 AS builder
 
 # Build dependencies for llama-cpp-python's C++ compilation.
 # libopenblas-dev provides the BLAS backend used for matrix operations —
@@ -87,7 +87,7 @@ RUN case "${TARGETARCH}" in \
 # =============================================================================
 # Stage 2: Runtime
 # =============================================================================
-FROM python:3.11-slim-trixie@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 AS runtime
+FROM python:3.11-slim-trixie@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 AS runtime
 
 # PYTHONDONTWRITEBYTECODE: the root filesystem is read-only in the pod, so
 # bytecode writes would fail on every import anyway.
